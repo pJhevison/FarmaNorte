@@ -1,48 +1,89 @@
-# Front-end FarmaNorte
+# FarmaNorte - Frontend
 
-Aplicação React com Vite. Execute os comandos abaixo nesta pasta, com uma versão LTS atual do Node.js instalada.
+Interface web do Sistema de Gestão Farmacêutica e Distribuição de Medicamentos.
 
-```sh
-npm ci
-npm run dev
-```
+## Tecnologias
 
-Abra `http://127.0.0.1:5173`. A página inicial fica em `/` e o login em `/login.html`.
+- React
+- Vite
+- JavaScript
+- JSX
+- HTML5
+- CSS3
+- Fetch API
+
+## Funcionalidades
+
+- Tela de login.
+- Dashboard gerencial.
+- Navegação entre módulos.
+- Cadastro de medicamentos e unidades de saúde.
+- Controle de estoque.
+- Transferências de medicamentos.
+- Dispensação com anexo de receitas.
+- Histórico de movimentações.
+- Gerenciamento de usuários.
+- Interface responsiva.
+- Exibição de mensagens de sucesso e erro.
 
 ## Estrutura
 
-```text
-frontend/
-  index.html            # Entrada da página inicial
-  login.html            # Entrada da página de login
-  src/
-    main.jsx            # Inicialização do React e estilos globais
-    App.jsx             # Seleção da página conforme o endereço
-    pages/
-      Home.jsx
-      Login.jsx
-    components/
-      LoginForm.jsx     # Estado e validação do formulário
-      ApiStatus.jsx     # Consulta à rota de health check
-    styles/
-      global.css
-  vite.config.js
+- public/: recursos visuais e ilustrações.
+- src/components/: componentes reutilizáveis.
+- src/pages/: páginas e módulos do sistema.
+- src/styles/: estilos e identidade visual.
+- src/api.js: comunicação com a API REST.
+- src/App.jsx: gerenciamento da aplicação.
+- src/main.jsx: inicialização do React.
+
+## Instalação
+
+```bash
+npm ci
 ```
 
-O formulário mantém a validação local original. A tela de login consulta
-`GET http://127.0.0.1:3000/api/health` ao abrir. O estado apresentado é o
-resultado da última consulta; atualize a página para verificar novamente.
-Não há autenticação de usuários nem envio de credenciais ao backend.
+## Execução
 
-Execute o backend em outro terminal (`cd backend`, `npm ci`, `npm run dev`,
-a partir da raiz do projeto). O CORS permite as origens locais do Vite
-(porta 5173) e do preview (porta 4173).
+```bash
+npm run dev
+```
 
-## Build
+Endereço da aplicação:
 
-```sh
+http://127.0.0.1:5173/
+
+## Integração com o backend
+
+O frontend utiliza Fetch API para enviar requisições HTTP e receber respostas no formato JSON.
+
+Endereço da API REST:
+
+http://127.0.0.1:3000/api
+
+O backend e o PostgreSQL devem estar funcionando para que todas as funcionalidades estejam disponíveis.
+
+## Build de produção
+
+```bash
 npm run build
+```
+
+Para visualizar a versão compilada:
+
+```bash
 npm run preview
 ```
 
-O preview fica em `http://127.0.0.1:4173`. O build gera os arquivos de produção em `dist/`, incluindo as duas entradas HTML. Use um servidor HTTP para servir essa pasta; os arquivos JSX não são executados abrindo o HTML diretamente no navegador.
+## Validação
+
+Em 30/11/2026, o build do frontend foi concluído com sucesso, com 26 módulos transformados e sem erros de compilação.
+
+Também foram realizados testes manuais de autenticação, dashboard e CRUD de medicamentos.
+
+## Autor
+
+Pedro Jhevison Menezes de Souza
+
+UFAM - ICET
+
+Sistemas de Informação - 2026
