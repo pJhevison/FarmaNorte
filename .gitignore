@@ -21,3 +21,6 @@ coverage/
 # Arquivos do sistema operacional
 .DS_Store
 Thumbs.db
+
+# Anexos de receitas medicas
+backend/uploads/
