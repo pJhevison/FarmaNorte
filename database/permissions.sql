@@ -1,0 +1,11 @@
+GRANT CONNECT ON DATABASE farmanorte TO farmanorte_app;
+
+GRANT USAGE ON SCHEMA public TO farmanorte_app;
+
+GRANT SELECT, INSERT, UPDATE, DELETE
+ON ALL TABLES IN SCHEMA public
+TO farmanorte_app;
+
+GRANT USAGE, SELECT
+ON ALL SEQUENCES IN SCHEMA public
+TO farmanorte_app;
