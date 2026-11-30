@@ -1,58 +1,15 @@
 import { useEffect, useState } from 'react';
-
-const API_URL = 'http://127.0.0.1:3000/api/health';
-
-export default function ApiStatus() {
-  const [status, setStatus] = useState('verificando');
-
-  useEffect(() => {
-    let ativo = true;
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 5000);
-
-    async function verificarApi() {
-      try {
-        const resposta = await fetch(API_URL, {
-          signal: controller.signal,
-          cache: 'no-store',
-        });
-
-        if (!resposta.ok) {
-          throw new Error('Falha na resposta da API.');
-        }
-
-        const dados = await resposta.json();
-
-        if (dados.sistema !== 'FarmaNorte' || dados.status !== 'online') {
-          throw new Error('Resposta inesperada da API.');
-        }
-
-        if (ativo) setStatus('online');
-      } catch {
-        if (ativo) setStatus('indisponivel');
-      } finally {
-        clearTimeout(timeout);
-      }
+import { request } from '../api';
+export default function ApiStatus() { const [status, setStatus] = useState('Verificando API...'); const [ok, setOk] = useState(false); useEffect(() => { const controller = new AbortController(); let live = true; async function check() { try {
+    await request('/health', { signal: controller.signal });
+    if (live) {
+        setOk(true);
+        setStatus('API e banco conectados');
     }
-
-    verificarApi();
-
-    return () => {
-      ativo = false;
-      clearTimeout(timeout);
-      controller.abort();
-    };
-  }, []);
-
-  const mensagens = {
-    verificando: 'Verificando conexão com a API...',
-    online: 'API: online na última verificação',
-    indisponivel: 'API: indisponível. Atualize a página para tentar novamente.',
-  };
-
-  return (
-    <p className={`status-api status-api--${status}`} role="status">
-      {mensagens[status]}
-    </p>
-  );
 }
+catch (err) {
+    if (live && err.name !== 'AbortError') {
+        setOk(false);
+        setStatus('API ou banco indisponível');
+    }
+} } check(); const timer = setInterval(check, 15000); return () => { live = false; clearInterval(timer); controller.abort(); }; }, []); return <span role="status" className={`connection ${ok ? 'connected' : ''}`}><i />{status}</span>; }
