@@ -81,6 +81,10 @@ CREATE TABLE IF NOT EXISTS movimentacoes (
     CHECK (transferencia_id IS NULL OR dispensacao_id IS NULL)
 );
 
+ALTER TABLE movimentacoes
+    ADD COLUMN IF NOT EXISTS motivo VARCHAR(40),
+    ADD COLUMN IF NOT EXISTS contraparte VARCHAR(150);
+
 CREATE UNIQUE INDEX IF NOT EXISTS usuarios_email_normalizado
 ON usuarios (LOWER(email));
 
