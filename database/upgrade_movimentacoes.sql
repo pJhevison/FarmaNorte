@@ -1,0 +1,7 @@
+BEGIN;
+
+ALTER TABLE movimentacoes
+    ADD COLUMN IF NOT EXISTS motivo VARCHAR(40),
+    ADD COLUMN IF NOT EXISTS contraparte VARCHAR(150);
+
+COMMIT;
