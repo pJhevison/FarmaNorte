@@ -397,7 +397,7 @@ O sistema utiliza dados fictícios para demonstração e não está destinado ao
 
 Pedro Jhevison Menezes de Souza
 
-Bacharelado em Sistemas de Informação
+Graduando em Bacharelado em Sistemas de Informação
 
 Universidade Federal do Amazonas - UFAM
 
