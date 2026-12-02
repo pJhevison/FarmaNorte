@@ -1,208 +1,278 @@
+<div align="center">
+
 # FarmaNorte
 
-Sistema de Gestão Farmacêutica e Distribuição de Medicamentos.
+### Sistema de Gestão Farmacêutica e Distribuição de Medicamentos
 
-![Status](https://img.shields.io/badge/Status-Em%20desenvolvimento-green)
-![React](https://img.shields.io/badge/Frontend-React-61DAFB)
-![Node.js](https://img.shields.io/badge/Backend-Node.js-339933)
-![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL-4169E1)
-![UFAM](https://img.shields.io/badge/Projeto%20Acadêmico-UFAM%20%2F%20ICET-blue)
+**Tecnologia a serviço da saúde na Amazônia.**
 
-## 🚀 Execução rápida — Windows
+### Desenvolvido por Pedro Jhevison
 
-O FarmaNorte possui um inicializador automático responsável pela configuração do ambiente e pela execução do sistema, eliminando a necessidade de criar manualmente o banco de dados, as tabelas, os usuários e as permissões.
+**Universidade Federal do Amazonas — UFAM**  
+Instituto de Ciências Exatas e Tecnologia — ICET  
+Bacharelado em Sistemas de Informação
 
-### Pré-requisitos
+**Disciplinas: Engenharia de Software B e Desenvolvimento Web**
 
-- Git.
-- Node.js 22.12 ou superior, preferencialmente uma versão LTS compatível com o projeto.
-- NPM.
-- PostgreSQL instalado e em execução na porta 5432.
-- Senha do usuário administrativo `postgres`.
-- Conexão com a internet para a instalação inicial das dependências.
+Itacoatiara — Amazonas | 2026
 
-### 1. Clonar o repositório
+<br>
 
-```bash
-git clone https://github.com/pJhevison/FarmaNorte.git
-cd FarmaNorte
-```
+![Status](https://img.shields.io/badge/Status-Versão%20Funcional-059669?style=for-the-badge)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
 
-### 2. Executar o sistema
+![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)
+![UFAM](https://img.shields.io/badge/UFAM-ICET-164E63?style=flat-square)
 
-Clique duas vezes no arquivo `iniciar.bat`, localizado na raiz do projeto, ou execute pelo PowerShell:
+<br>
 
-```powershell
-.\iniciar.bat
-```
+[Sobre o projeto](#sobre-o-projeto) •
+[Funcionalidades](#funcionalidades) •
+[Execução rápida](#execução-rápida--windows) •
+[Arquitetura](#arquitetura) •
+[Versionamento](#versionamento) •
+[Documentação](#documentação-técnica)
 
-Na primeira execução, informe a senha do usuário administrativo `postgres` do seu próprio computador, quando solicitada.
-
-O inicializador será responsável por:
-
-- Verificar a compatibilidade do Node.js.
-- Instalar as dependências do backend.
-- Instalar as dependências do frontend.
-- Criar o banco de dados `farmanorte_demo`.
-- Criar o usuário `farmanorte_demo_app`.
-- Executar a estrutura SQL do banco.
-- Criar as tabelas, atributos e restrições de integridade.
-- Configurar as permissões de acesso.
-- Gerar automaticamente as credenciais da aplicação.
-- Criar o arquivo `.env`.
-- Cadastrar o administrador.
-- Inserir dados fictícios para demonstração.
-- Inicializar o backend.
-- Inicializar o frontend.
-- Verificar a disponibilidade dos serviços.
-- Abrir o sistema no navegador.
-
-Não é necessário acessar o pgAdmin ou executar comandos SQL manualmente.
-
-### 3. Acessar o FarmaNorte
-
-**Endereço do sistema:**
-
-http://localhost:5173
-
-**E-mail inicial do administrador:**
-
-```text
-admin@farmanorte.test
-```
-
-**Senha inicial:**
-
-A senha será gerada automaticamente e apresentada no terminal durante a primeira instalação.
-
-Também poderá ser consultada na variável `DEMO_ADMIN_PASSWORD` do arquivo:
-
-```text
-backend/.env
-```
-
-Essa variável contém a senha inicial, desde que a senha da conta não tenha sido alterada posteriormente.
-
-Cada nova instalação possui suas próprias credenciais.
-
-### Execuções posteriores
-
-Para utilizar novamente o sistema, basta executar:
-
-```powershell
-.\iniciar.bat
-```
-
-O inicializador identifica as configurações existentes, evitando a recriação desnecessária do banco de dados e preservando os registros anteriores.
-
-Quando as dependências não sofrerem alterações e já tiverem sido instaladas pelo inicializador, sua reinstalação será dispensada.
-
-### Encerrar o sistema
-
-No terminal do inicializador, pressione:
-
-```text
-Ctrl + C
-```
-
-Caso o Windows solicite a confirmação de encerramento do arquivo em lotes, digite `S` e pressione Enter.
-
-O PostgreSQL pode permanecer em execução.
-
-### Solução de problemas na inicialização
-
-| Problema | Orientação |
-| --- | --- |
-| Node.js não encontrado | Instalar uma versão compatível do Node.js |
-| Falha na conexão com PostgreSQL | Verificar se o serviço está em execução |
-| Falha na autenticação do PostgreSQL | Conferir a senha do usuário administrativo |
-| Porta 3000 ocupada | Encerrar o backend anterior |
-| Porta 5173 ocupada | Encerrar o frontend anterior |
-| Falha na instalação das dependências | Verificar a conexão com a internet |
-| Banco de demonstração existente sem arquivo .env | Recuperar a configuração anterior antes de prosseguir |
-| Banco existente com estrutura desatualizada | Realizar backup e executar a migração correspondente |
-
-O inicializador não exclui bancos de dados existentes nem redefine automaticamente suas credenciais.
-
-### Segurança do ambiente de demonstração
-
-O ambiente utiliza dados exclusivamente fictícios.
-
-As credenciais são geradas localmente e não são enviadas ao GitHub.
-
-A senha administrativa do PostgreSQL é utilizada temporariamente durante a configuração inicial e não é armazenada pelo inicializador no arquivo `.env`.
-
-A instalação manual permanece disponível nas seções seguintes.
+</div>
 
 ---
 
 ## Sobre o projeto
 
-O FarmaNorte é um projeto acadêmico desenvolvido no Instituto de Ciências Exatas e Tecnologia (ICET) da Universidade Federal do Amazonas (UFAM), voltado à gestão farmacêutica das unidades de saúde dos municípios do Amazonas.
+O **FarmaNorte** é uma aplicação web destinada à gestão farmacêutica, ao controle de estoque e à distribuição de medicamentos entre unidades de saúde, desenvolvida como projeto acadêmico da Universidade Federal do Amazonas.
 
-O sistema tem como objetivo facilitar o controle de estoque, a distribuição de medicamentos entre unidades de saúde, o registro das dispensações e a rastreabilidade das movimentações farmacêuticas.
+O sistema reúne informações sobre medicamentos, unidades de saúde, estoques, movimentações, transferências e dispensações em uma única aplicação, permitindo acompanhar a disponibilidade dos recursos farmacêuticos e identificar os responsáveis pelas operações realizadas.
 
-A proposta busca contribuir para a organização das informações, a redução de inconsistências operacionais e o acompanhamento dos recursos farmacêuticos disponíveis nas unidades de saúde.
+### Como surgiu a ideia?
 
-O FarmaNorte constitui um protótipo acadêmico e não substitui os sistemas oficiais de assistência farmacêutica utilizados pelo Sistema Único de Saúde.
+> Por trás de cada medicamento armazenado, existe uma pessoa que pode precisar dele.
+
+Viver na Amazônia é compreender que o acesso à saúde também depende da organização, da logística e da disponibilidade de recursos. As distâncias entre municípios, as particularidades geográficas da região e a distribuição de medicamentos tornam a gestão desses recursos uma questão que ultrapassa o controle administrativo.
+
+O FarmaNorte nasceu da proposta de utilizar os conhecimentos adquiridos no curso de Sistemas de Informação para desenvolver uma aplicação voltada a essa realidade.
+
+A ideia foi construir, desde o início, um sistema que não se limitasse ao cadastro de medicamentos, mas que permitisse acompanhar sua trajetória, desde a entrada no estoque até a dispensação ao paciente.
+
+Cada movimentação registrada representa uma informação que pode auxiliar na tomada de decisões. Cada transferência representa a possibilidade de redistribuir recursos entre unidades. Cada alerta de estoque representa uma oportunidade de identificar uma necessidade antes que ela se transforme em uma falta.
+
+Mais do que desenvolver uma aplicação para cumprir uma atividade acadêmica, este projeto representa minha intenção de aproximar a tecnologia das necessidades da população amazônica.
+
+Como estudante de Sistemas de Informação, encontrei no FarmaNorte uma oportunidade de transformar os conhecimentos de programação, banco de dados, engenharia de software e logística em uma aplicação direcionada a um problema concreto.
+
+### Contextualização dos dados
+
+A modelagem do FarmaNorte considera situações reais da gestão farmacêutica, utilizando nomenclaturas de medicamentos, concentrações, apresentações farmacêuticas e estruturas de cadastro compatíveis com o contexto das unidades de saúde.
+
+O sistema permite cadastrar informações reais de medicamentos e unidades de saúde. Entretanto, o ambiente de demonstração distribuído neste repositório utiliza registros fictícios, sem exposição de dados pessoais de pacientes, prontuários ou receitas médicas reais.
+
+O FarmaNorte é um protótipo acadêmico e não possui vínculo oficial com o Sistema Único de Saúde (SUS), tampouco substitui seus sistemas de assistência farmacêutica.
+
+---
+
+## Identificação acadêmica
+
+| Informação | Descrição |
+|:---|:---|
+| **Projeto** | FarmaNorte |
+| **Autor** | Pedro Jhevison |
+| **Instituição** | Universidade Federal do Amazonas — UFAM |
+| **Unidade acadêmica** | Instituto de Ciências Exatas e Tecnologia — ICET |
+| **Curso** | Bacharelado em Sistemas de Informação |
+| **Disciplinas** | Engenharia de Software B e Desenvolvimento Web |
+| **Modalidade** | Desenvolvimento individual |
+| **Local** | Itacoatiara, Amazonas |
+| **Ano** | 2026 |
+
+---
 
 ## Objetivos
 
 ### Objetivo geral
 
-Desenvolver um sistema web para auxiliar na gestão, no controle de estoque e na distribuição de medicamentos entre unidades de saúde.
+Desenvolver uma aplicação web para auxiliar no controle de estoque, na distribuição e na rastreabilidade de medicamentos entre unidades de saúde.
 
 ### Objetivos específicos
 
-- Centralizar as informações relacionadas aos medicamentos.
-- Organizar os estoques por unidade de saúde.
-- Registrar entradas e saídas de medicamentos.
-- Permitir transferências entre unidades.
-- Registrar dispensações com anexo de receita médica.
-- Preservar o histórico das movimentações.
-- Identificar estoques críticos.
-- Controlar o acesso conforme o perfil do usuário.
-- Garantir a integridade dos dados armazenados.
-- Facilitar a instalação e a utilização do sistema.
-- Promover melhorias de usabilidade e acessibilidade.
+- Centralizar os cadastros de medicamentos e unidades de saúde.
+- Controlar a disponibilidade de medicamentos por unidade.
+- Registrar entradas e saídas de estoque.
+- Identificar os motivos e responsáveis pelas movimentações.
+- Permitir transferências entre unidades de saúde.
+- Registrar dispensações acompanhadas de receitas médicas.
+- Identificar estoques que atingiram seus limites mínimos.
+- Restringir operações conforme as permissões de cada usuário.
+- Preservar a integridade dos registros por meio de validações e transações.
+- Facilitar a instalação e a utilização da aplicação.
+
+---
 
 ## Funcionalidades
 
-- Autenticação de usuários.
-- Controle de acesso por perfil (RBAC).
-- Cadastro de unidades de saúde.
-- Cadastro de medicamentos.
-- Controle de estoque por unidade.
-- Registro de entradas e saídas classificadas.
-- Registro da origem, destino ou local da ocorrência.
-- Justificativa obrigatória nas movimentações manuais.
-- Ajustes de inventário.
-- Alertas de estoque baixo.
-- Dashboard gerencial.
-- Transferências entre unidades.
-- Histórico de movimentações com rastreabilidade.
-- Dispensação com anexo de receita médica.
-- Gerenciamento de usuários.
-- Monitoramento da disponibilidade do sistema.
-- Interface responsiva.
-- Tela de login com identidade visual farmacêutica.
-- Animações leves com controle de movimento.
-- Ajuda contextual para acesso ao sistema.
-- Instalação e inicialização automatizadas no Windows.
+| Módulo | Descrição |
+|:---|:---|
+| Autenticação | Acesso mediante e-mail e senha, com gerenciamento de sessões. |
+| Dashboard | Indicadores de medicamentos, unidades, estoques e operações. |
+| Medicamentos | Cadastro, consulta, edição, inativação e exclusão quando permitida. |
+| Unidades de saúde | Gerenciamento das unidades cadastradas. |
+| Estoque | Consulta de saldos e configuração de limites mínimos. |
+| Movimentações | Registro de entradas e saídas classificadas por motivo. |
+| Transferências | Distribuição de medicamentos entre unidades de saúde. |
+| Dispensações | Registro da entrega de medicamentos com receita anexada. |
+| Histórico | Rastreabilidade das operações e identificação dos responsáveis. |
+| Usuários | Administração de contas, perfis e permissões. |
+| Disponibilidade | Verificação da comunicação com a API e o banco de dados. |
+| Instalação | Configuração automatizada do ambiente local no Windows. |
+
+### Fluxo operacional
+
+```mermaid
+flowchart LR
+    A[Cadastro de medicamentos] --> C[Controle de estoque]
+    B[Cadastro de unidades] --> C
+    C --> D[Entradas e saídas]
+    C --> E[Transferências]
+    C --> F[Dispensações]
+    D --> G[Histórico de movimentações]
+    E --> G
+    F --> G
+    C --> H[Dashboard e alertas]
+```
+
+---
+
+## Perfis de acesso
+
+O FarmaNorte utiliza controle de acesso baseado em perfis, conhecido como **Role-Based Access Control — RBAC**.
+
+As permissões são verificadas no backend, independentemente dos controles apresentados na interface.
+
+### Administrador
+
+Responsável pelo gerenciamento geral do sistema.
+
+Possui acesso às operações administrativas, farmacêuticas e de gestão, incluindo a criação, consulta, edição, inativação e exclusão de contas de usuários, respeitando as restrições implementadas.
+
+### Gestor
+
+Responsável pelo gerenciamento dos medicamentos, unidades de saúde, estoques, movimentações e transferências.
+
+### Farmacêutico
+
+Responsável pela consulta das informações farmacêuticas e pelo registro das dispensações, incluindo o armazenamento e a consulta das receitas anexadas.
+
+### Matriz de permissões
+
+| Funcionalidade | Administrador | Gestor | Farmacêutico |
+|:---|:---:|:---:|:---:|
+| Autenticar-se | ✓ | ✓ | ✓ |
+| Consultar dashboard | ✓ | ✓ | ✓ |
+| Consultar medicamentos | ✓ | ✓ | ✓ |
+| Gerenciar medicamentos | ✓ | ✓ | — |
+| Consultar unidades | ✓ | ✓ | ✓ |
+| Gerenciar unidades | ✓ | ✓ | — |
+| Consultar estoques | ✓ | ✓ | ✓ |
+| Definir estoque mínimo | ✓ | ✓ | — |
+| Registrar movimentações | ✓ | ✓ | — |
+| Consultar transferências | ✓ | ✓ | ✓ |
+| Registrar transferências | ✓ | ✓ | — |
+| Consultar dispensações | ✓ | — | ✓ |
+| Registrar dispensações | ✓ | — | ✓ |
+| Baixar receitas | ✓ | — | ✓ |
+| Consultar histórico | ✓ | ✓ | ✓ |
+| Cadastrar usuários | ✓ | — | — |
+| Editar usuários e perfis | ✓ | — | — |
+| Excluir usuários | ✓ | — | — |
+
+### Gerenciamento de usuários
+
+O cadastro de novos usuários é uma responsabilidade exclusiva do administrador.
+
+A restrição é aplicada nas rotas da API por meio do middleware de autorização, localizado em `backend/middlewares/auth.js`.
+
+As operações de gerenciamento são implementadas em `backend/controllers/users.js`.
+
+```mermaid
+sequenceDiagram
+    actor U as Usuário autenticado
+    participant API as API REST
+    participant A as Autorização
+    participant C as Controller de usuários
+    participant DB as PostgreSQL
+
+    U->>API: POST /api/usuarios
+    API->>A: Verificar perfil
+
+    alt Perfil administrador
+        A->>C: Autorizar operação
+        C->>C: Validar dados e gerar hash da senha
+        C->>DB: Inserir usuário
+        DB-->>C: Registro cadastrado
+        C-->>API: Dados públicos do usuário
+        API-->>U: HTTP 201
+    else Outro perfil autenticado
+        A-->>API: Acesso negado
+        API-->>U: HTTP 403
+    end
+```
+
+---
+
+## Regras de negócio
+
+O sistema aplica restrições para controlar as operações e preservar a consistência dos dados.
+
+| Regra | Descrição |
+|:---|:---|
+| RN01 | O e-mail de cada usuário deve ser único. |
+| RN02 | As contas devem possuir um dos três perfis autorizados. |
+| RN03 | As senhas cadastradas devem possuir entre 10 e 128 caracteres. |
+| RN04 | As quantidades movimentadas devem ser números inteiros positivos. |
+| RN05 | O saldo de estoque não pode ficar negativo. |
+| RN06 | O estoque mínimo deve ser um número inteiro maior ou igual a zero. |
+| RN07 | Um estoque entra em alerta quando sua quantidade é menor ou igual ao mínimo configurado. |
+| RN08 | As operações de estoque exigem unidades e medicamentos existentes e ativos. |
+| RN09 | As movimentações são classificadas como entrada ou saída. |
+| RN10 | O motivo informado deve ser compatível com o tipo da movimentação manual. |
+| RN11 | A contraparte é obrigatória nas movimentações manuais, exceto em ajustes de inventário. |
+| RN12 | Toda movimentação manual exige justificativa. |
+| RN13 | As unidades de origem e destino de uma transferência devem ser diferentes. |
+| RN14 | A dispensação exige receita em PDF, PNG ou JPEG, com tamanho máximo de 5 MB. |
+| RN15 | As movimentações, transferências e dispensações identificam o usuário responsável. |
+| RN16 | O histórico das operações não pode ser editado ou excluído pela interface ou API. |
+| RN17 | Registros referenciados por outras tabelas não podem ser excluídos. |
+| RN18 | As concentrações farmacêuticas devem respeitar o formato e as unidades permitidas. |
+| RN19 | As apresentações farmacêuticas devem pertencer à lista definida pelo sistema. |
+| RN20 | O administrador não pode excluir, desativar ou retirar o perfil administrativo da própria conta. |
+| RN21 | As sessões possuem validade de oito horas e estão sujeitas aos mecanismos de revogação implementados. |
+| RN22 | Uma movimentação pode estar vinculada a uma transferência ou dispensação, mas não a ambas simultaneamente. |
+| RN23 | Existe um único registro de estoque para cada par unidade e medicamento. |
+| RN24 | Os campos obrigatórios dos cadastros devem respeitar as validações e limites definidos. |
+| RN25 | Somente o administrador pode gerenciar as contas de usuários. |
+
+As regras são aplicadas conforme suas respectivas responsabilidades no frontend, backend e banco de dados.
+
+---
 
 ## Classificação das movimentações
+
+As movimentações manuais possuem classificação, justificativa e informações complementares que permitem identificar o contexto das operações.
 
 ### Entradas
 
 | Motivo | Informação complementar |
-| --- | --- |
-| Recebimento de fornecedor | Fornecedor ou origem |
+|:---|:---|
+| Recebimento de fornecedor | Fornecedor ou origem do medicamento |
 | Ajuste de inventário | Justificativa da diferença identificada |
 
 ### Saídas
 
 | Motivo | Informação complementar |
-| --- | --- |
+|:---|:---|
 | Vencimento | Destino responsável pelo descarte |
 | Avaria | Local de segregação ou setor responsável |
 | Perda | Local da ocorrência |
@@ -215,278 +285,190 @@ Todas as movimentações manuais exigem justificativa.
 
 A informação complementar é obrigatória, exceto nos ajustes de inventário.
 
-As transferências entre unidades e as dispensações continuam sendo realizadas em seus respectivos módulos, gerando registros automáticos no histórico.
+As transferências e dispensações são realizadas em módulos próprios e produzem registros automáticos no histórico.
 
-As classificações representam motivos administrativos de movimentação e não constituem um fluxo completo de descarte, quarentena ou análise farmacêutica.
+As classificações não representam um fluxo completo de descarte, quarentena ou análise farmacêutica.
 
-## Interface, usabilidade e acessibilidade
+---
 
-A interface do FarmaNorte foi desenvolvida com foco na clareza das informações, na consistência visual e na facilidade de utilização.
+## Interface e experiência do usuário
+
+A interface foi desenvolvida para organizar as informações farmacêuticas em módulos, mantendo a identidade visual do sistema e a consistência entre as telas.
+
+### Características da aplicação
+
+- Dashboard com indicadores gerenciais.
+- Menu lateral organizado por funcionalidades.
+- Exibição de módulos conforme o perfil autenticado.
+- Tabelas com mecanismos de pesquisa.
+- Formulários de cadastro e edição.
+- Indicadores visuais de situação do estoque.
+- Mensagens de erro, confirmação e validação.
+- Layout responsivo.
 
 ### Identidade visual
 
-A identidade visual utiliza elementos relacionados à tecnologia, à saúde e à logística farmacêutica.
-
-A tela de login apresenta:
-
-- Identidade visual institucional.
-- Ilustração farmacêutica em SVG.
-- Cápsula animada.
-- Elementos moleculares.
-- Animações orbitais.
-- Formulário de autenticação responsivo.
-- Indicador de disponibilidade do sistema.
-- Controle de exibição da senha.
-- Ajuda contextual para autenticação.
-
-### Desempenho
-
-As animações são implementadas utilizando CSS e SVG, sem a necessidade de bibliotecas externas de animação, vídeos de fundo ou renderização tridimensional.
-
-A proposta busca reduzir o consumo de recursos computacionais e manter a utilização do sistema adequada a dispositivos com diferentes capacidades de processamento.
-
-### Acessibilidade
+A tela de autenticação utiliza elementos relacionados à saúde, à tecnologia e à logística farmacêutica.
 
 Entre os recursos implementados estão:
 
-- Campos de formulário identificados por rótulos.
-- Indicadores visuais de foco.
-- Navegação por teclado nos controles nativos.
-- Mensagens de erro e confirmação.
-- Identificação da página selecionada.
-- Layout responsivo.
-- Controle para pausar e retomar as animações.
-- Respeito à preferência de redução de movimento do dispositivo.
-- Ocultação de elementos animados em telas menores.
-- Textos alternativos em imagens informativas.
-- Identificação acessível dos controles de autenticação.
+- Ilustrações em SVG.
+- Cápsula animada.
+- Elementos moleculares.
+- Animações orbitais.
+- Indicador de disponibilidade do sistema.
+- Controle de exibição da senha.
+- Ajuda contextual para autenticação.
+- Controle para pausar e retomar animações.
 
-### Heurísticas de Nielsen
+As animações utilizam CSS e SVG, sem dependência de bibliotecas externas de animação ou renderização tridimensional.
 
-O desenvolvimento da interface considera as dez heurísticas de usabilidade propostas por Jakob Nielsen:
+### Acessibilidade
 
-1. Visibilidade do estado do sistema.
-2. Correspondência entre o sistema e o mundo real.
-3. Controle e liberdade do usuário.
-4. Consistência e padrões.
-5. Prevenção de erros.
-6. Reconhecimento em vez de memorização.
-7. Flexibilidade e eficiência de uso.
-8. Estética e design minimalista.
-9. Reconhecimento, diagnóstico e recuperação de erros.
-10. Ajuda e documentação.
+A interface contempla recursos como identificação dos campos, indicadores de foco, navegação por teclado nos controles nativos, mensagens de estado e respeito à preferência de redução de movimento.
 
-A avaliação heurística constitui uma atividade contínua de melhoria do projeto.
+O desenvolvimento considera as heurísticas de usabilidade de Jakob Nielsen.
 
-A implementação de recursos de usabilidade não representa, isoladamente, uma certificação de conformidade integral com padrões de acessibilidade.
+A avaliação formal de conformidade com padrões de acessibilidade permanece como uma etapa futura do projeto.
+
+---
 
 ## Tecnologias utilizadas
 
-### Frontend
+<div align="center">
 
-- React.
-- Vite.
-- JavaScript.
-- JSX.
-- HTML5.
-- CSS3.
-- SVG.
-- Fetch API.
+| Frontend | Backend | Banco de dados | Desenvolvimento |
+|:---:|:---:|:---:|:---:|
+| ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB) | ![Node](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white) | ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white) | ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white) |
+| ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white) | ![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white) | ![SQL](https://img.shields.io/badge/SQL-336791?style=flat-square&logoColor=white) | ![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white) |
+| ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black) | Node PostgreSQL | Transações | ![VSCode](https://img.shields.io/badge/VS%20Code-007ACC?style=flat-square&logo=visualstudiocode&logoColor=white) |
+| ![HTML](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white) | Dotenv | Restrições SQL | NPM |
+| ![CSS](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white) | CORS | Índices | Batch Script |
 
-### Backend
+</div>
 
-- Node.js.
-- Express.
-- CORS.
-- Dotenv.
-- Node PostgreSQL (pg).
-
-### Banco de dados
-
-- PostgreSQL.
-- SQL.
-- Chaves primárias.
-- Chaves estrangeiras.
-- Restrições de integridade.
-- Índices.
-- Transações.
-
-### Automação
-
-- Node.js.
-- Batch Script.
-- Sistema de arquivos do Node.js.
-- Gerenciamento de processos.
-- Verificação de disponibilidade dos serviços.
-- Geração criptográfica de credenciais.
-- Automação da configuração do PostgreSQL.
-
-### Versionamento
-
-- Git.
-- GitHub.
-- Conventional Commits.
-- Fluxo de desenvolvimento com branches main e develop.
+---
 
 ## Arquitetura
 
-O sistema utiliza uma arquitetura cliente-servidor, separando a interface, a API REST e o banco de dados.
+O FarmaNorte utiliza uma arquitetura cliente-servidor, com separação entre a camada de apresentação, o processamento das requisições e a persistência dos dados.
 
-```text
-Frontend React
-      |
-   HTTP/JSON
-      |
-API REST - Express
-      |
-Controllers e Services
-      |
-PostgreSQL
+O backend está organizado em rotas, middlewares, controllers e services, com acesso ao PostgreSQL por meio de um pool de conexões compartilhado.
+
+```mermaid
+flowchart TD
+    U[Usuário] --> F[Frontend React e Vite]
+
+    F <-->|HTTP / JSON| R[Rotas da API REST]
+
+    subgraph Backend[Node.js e Express]
+        R --> M[Middlewares]
+        M --> C[Controllers]
+        C --> S[Services]
+        C --> P[Pool de conexões]
+        S --> P
+        S --> A[Armazenamento de receitas]
+    end
+
+    P <--> DB[(PostgreSQL)]
 ```
 
-### Frontend
+### Camada de apresentação
 
-Responsável pela apresentação das informações, interação com o usuário, validação inicial dos formulários e comunicação com a API REST.
+Responsável pela interface, interação com o usuário, validação inicial dos formulários e comunicação com a API.
 
-### Backend
+### Camada de aplicação
 
-Responsável pelas regras de negócio, autenticação, autorização, validação dos dados, processamento das operações e comunicação com o PostgreSQL.
+Responsável pelo processamento das requisições, autenticação, autorização, validação das informações e execução das regras de negócio.
 
-### Banco de dados
+### Camada de persistência
 
-Responsável pelo armazenamento persistente das informações, relacionamentos, restrições e integridade dos registros.
+Responsável pelo armazenamento das informações, relacionamentos, transações e restrições de integridade.
 
-### Inicializador automático
+### Padrões de projeto
 
-Responsável pela preparação do ambiente local e pelo gerenciamento da inicialização dos serviços.
+O projeto utiliza um pool de conexões compartilhado entre os módulos do backend, centralizado no arquivo `backend/config/db.js`.
 
-```text
-iniciar.bat
-      |
-iniciar-local.cjs
-      |
-Verificação do ambiente
-      |
-Instalação das dependências
-      |
-Configuração do PostgreSQL
-      |
-Criação do ambiente de demonstração
-      |
-Inicialização do backend
-      |
-Inicialização do frontend
-      |
-Abertura do navegador
-```
+Esse mecanismo apresenta uma característica do padrão criacional **Singleton**, por disponibilizar uma instância compartilhada do pool dentro do processo Node.js, utilizando o cache de módulos CommonJS.
 
-## Perfis de acesso
+A implementação atual não utiliza uma classe Singleton tradicional.
 
-| Perfil | Responsabilidade |
-| --- | --- |
-| Administrador | Gerenciamento geral do sistema e dos usuários |
-| Gestor | Gerenciamento de medicamentos, unidades, estoques e transferências |
-| Farmacêutico | Consulta de medicamentos, estoques e registro de dispensações |
+A aplicação orientada a objetos desse padrão é apresentada como proposta de evolução na documentação de Engenharia de Software.
 
-O controle de acesso é realizado pelo backend, considerando as permissões associadas ao perfil autenticado.
+---
 
 ## Modelo de dados
 
-O banco de dados relacional é composto pelas seguintes tabelas:
+O banco de dados PostgreSQL possui sete tabelas principais.
 
 | Tabela | Responsabilidade |
-| --- | --- |
-| usuarios | Armazenamento das contas e perfis de acesso |
-| unidades_saude | Cadastro das unidades de saúde |
-| medicamentos | Cadastro do catálogo farmacêutico |
-| estoques | Controle dos saldos por medicamento e unidade |
-| transferencias | Registro das transferências entre unidades |
-| dispensacoes | Registro das dispensações e identificação dos anexos |
-| movimentacoes | Histórico das entradas e saídas de estoque |
+|:---|:---|
+| `usuarios` | Contas, credenciais e perfis de acesso. |
+| `medicamentos` | Catálogo de medicamentos. |
+| `unidades_saude` | Cadastro das unidades de saúde. |
+| `estoques` | Saldos de medicamentos por unidade. |
+| `movimentacoes` | Histórico das entradas e saídas. |
+| `transferencias` | Distribuição entre unidades de saúde. |
+| `dispensacoes` | Entregas de medicamentos e referências aos anexos. |
 
-As tabelas utilizam relacionamentos, chaves estrangeiras, restrições e transações para preservar a integridade dos dados.
+### Estrutura relacional
 
-## Estrutura do projeto
+```mermaid
+erDiagram
+    USUARIOS ||--o{ MOVIMENTACOES : realiza
+    USUARIOS ||--o{ TRANSFERENCIAS : registra
+    USUARIOS ||--o{ DISPENSACOES : registra
 
-```text
-FarmaNorte/
-├── backend/
-│   ├── config/
-│   │   └── db.js
-│   ├── controllers/
-│   ├── middlewares/
-│   ├── routes/
-│   │   └── api.js
-│   ├── scripts/
-│   │   ├── seed.js
-│   │   └── integration.js
-│   ├── services/
-│   ├── tests/
-│   │   └── core.test.js
-│   ├── .env.example
-│   ├── package.json
-│   ├── package-lock.json
-│   └── server.js
-│
-├── database/
-│   ├── schema.sql
-│   ├── permissions.sql
-│   └── upgrade_movimentacoes.sql
-│
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   │   ├── components/
-│   │   │   ├── ApiStatus.jsx
-│   │   │   ├── Icon.jsx
-│   │   │   ├── Ui.jsx
-│   │   │   └── Workspace.jsx
-│   │   ├── pages/
-│   │   │   ├── Catalog.jsx
-│   │   │   ├── Dashboard.jsx
-│   │   │   ├── Home.jsx
-│   │   │   ├── Login.jsx
-│   │   │   └── Operations.jsx
-│   │   ├── styles/
-│   │   │   ├── global.css
-│   │   │   └── login.css
-│   │   ├── api.js
-│   │   ├── App.jsx
-│   │   └── main.jsx
-│   ├── index.html
-│   ├── login.html
-│   ├── package.json
-│   ├── package-lock.json
-│   └── vite.config.js
-│
-├── Docs/
-│   ├── API.md
-│   ├── CASOS_DE_USO.md
-│   ├── MODELAGEM.md
-│   └── TESTES.md
-│
-├── scripts/
-│   └── iniciar-local.cjs
-│
-├── iniciar.bat
-├── .gitignore
-└── README.md
+    MEDICAMENTOS ||--o{ ESTOQUES : possui
+    UNIDADES_SAUDE ||--o{ ESTOQUES : armazena
+
+    ESTOQUES ||--o{ MOVIMENTACOES : registra
+
+    MEDICAMENTOS ||--o{ TRANSFERENCIAS : envolve
+    MEDICAMENTOS ||--o{ DISPENSACOES : envolve
+
+    UNIDADES_SAUDE ||--o{ TRANSFERENCIAS : origem
+    UNIDADES_SAUDE ||--o{ TRANSFERENCIAS : destino
+    UNIDADES_SAUDE ||--o{ DISPENSACOES : realiza
+
+    TRANSFERENCIAS o|--o{ MOVIMENTACOES : gera
+    DISPENSACOES o|--o{ MOVIMENTACOES : gera
 ```
 
-## Pré-requisitos para instalação manual
+A tabela `estoques` utiliza uma chave primária composta pelos identificadores da unidade de saúde e do medicamento.
 
-- Node.js 22.12 ou superior, preferencialmente uma versão LTS compatível com o projeto.
-- NPM.
-- PostgreSQL.
-- Git.
-- Visual Studio Code ou outro editor de código.
-- Ferramentas de linha de comando do PostgreSQL.
+As operações que envolvem alterações de saldo e registros relacionados utilizam transações do PostgreSQL.
 
-## Instalação e execução manual (alternativa)
+Uma transferência concluída gera duas movimentações: uma saída na origem e uma entrada no destino.
 
-Esta modalidade é destinada aos desenvolvedores ou usuários que desejam configurar individualmente os componentes do sistema.
+Uma dispensação concluída gera uma movimentação de saída.
 
-Para a instalação automatizada no Windows, utilize a seção de execução rápida disponível no início deste documento.
+---
+
+## Execução rápida — Windows
+
+O FarmaNorte possui um inicializador automático para preparar o ambiente e iniciar a aplicação.
+
+> [!TIP]
+> Esta é a maneira recomendada para professores, avaliadores e usuários que desejam executar o projeto sem configurar manualmente as tabelas e permissões do PostgreSQL.
+
+### Pré-requisitos
+
+| Tecnologia | Requisito |
+|:---|:---|
+| Git | Instalado |
+| Node.js | Versão 22.12 ou superior |
+| NPM | Instalado com o Node.js |
+| PostgreSQL | Instalado e em execução |
+| Porta do PostgreSQL | 5432 |
+| Usuário administrativo | postgres |
+| Internet | Necessária para instalação inicial das dependências |
+
+Downloads oficiais:
+
+- [Git](https://git-scm.com/downloads)
+- [Node.js](https://nodejs.org/)
+- [PostgreSQL](https://www.postgresql.org/download/)
 
 ### 1. Clonar o repositório
 
@@ -495,83 +477,151 @@ git clone https://github.com/pJhevison/FarmaNorte.git
 cd FarmaNorte
 ```
 
-Para trabalhar na versão de desenvolvimento:
+### 2. Iniciar o sistema
 
-```bash
-git checkout develop
+Clique duas vezes no arquivo `iniciar.bat`, localizado na raiz do projeto.
+
+Alternativamente, execute pelo PowerShell:
+
+```powershell
+.\iniciar.bat
 ```
 
-### 2. Configurar o banco de dados
+Na primeira execução, informe a senha do usuário administrativo `postgres` do seu computador, quando solicitada.
 
-Com o PostgreSQL em execução, utilize o terminal com as ferramentas do PostgreSQL disponíveis.
+### 3. Configuração automática
 
-Criar o usuário da aplicação:
+O inicializador realiza as seguintes operações:
+
+```mermaid
+flowchart TD
+    A[Executar iniciar.bat] --> B[Verificar ambiente]
+    B --> C[Instalar dependências]
+    C --> D[Configurar PostgreSQL]
+    D --> E[Criar ambiente de demonstração]
+    E --> F[Gerar credenciais e arquivo .env]
+    F --> G[Iniciar backend]
+    G --> H[Iniciar frontend]
+    H --> I[Verificar disponibilidade]
+    I --> J[Abrir navegador]
+```
+
+O ambiente automatizado utiliza:
+
+- Banco de dados: `farmanorte_demo`
+- Usuário do banco: `farmanorte_demo_app`
+
+Não é necessário criar manualmente as tabelas ou acessar o pgAdmin durante uma instalação automatizada bem-sucedida.
+
+### 4. Acessar a aplicação
+
+| Serviço | Endereço |
+|:---|:---|
+| Frontend | http://localhost:5173 |
+| Backend | http://127.0.0.1:3000/api |
+| Verificação de disponibilidade | http://127.0.0.1:3000/api/health |
+
+### Credenciais iniciais
+
+**E-mail:**
+
+```text
+admin@farmanorte.test
+```
+
+**Senha:**
+
+A senha é gerada automaticamente durante a primeira instalação e apresentada no terminal.
+
+A senha inicial também pode ser consultada na variável `DEMO_ADMIN_PASSWORD`, localizada no arquivo:
+
+```text
+backend/.env
+```
+
+Essa variável representa a senha inicial, desde que ela não tenha sido alterada posteriormente.
+
+> [!IMPORTANT]
+> Cada instalação possui suas próprias credenciais. Não compartilhe o arquivo `.env` nem suas senhas no GitHub.
+
+### Execuções posteriores
+
+Para iniciar novamente o sistema:
+
+```powershell
+.\iniciar.bat
+```
+
+O inicializador identifica as configurações existentes e evita a recriação desnecessária do ambiente.
+
+### Encerrar a aplicação
+
+No terminal do inicializador, pressione:
+
+```text
+Ctrl + C
+```
+
+Caso o Windows solicite confirmação, digite `S` e pressione Enter.
+
+O PostgreSQL pode permanecer em execução.
+
+---
+
+## Instalação manual
+
+<details>
+<summary><strong>Expandir instruções de configuração manual</strong></summary>
+
+<br>
+
+Esta modalidade permite configurar individualmente o banco de dados, o backend e o frontend.
+
+### 1. Clonar o projeto
+
+```bash
+git clone https://github.com/pJhevison/FarmaNorte.git
+cd FarmaNorte
+```
+
+Para trabalhar na branch de desenvolvimento:
+
+```bash
+git switch develop
+```
+
+### 2. Criar o usuário do PostgreSQL
 
 ```bash
 createuser -h 127.0.0.1 -U postgres -P --no-superuser --no-createdb --no-createrole farmanorte_app
 ```
 
-Criar o banco de dados:
+### 3. Criar o banco de dados
 
 ```bash
 createdb -h 127.0.0.1 -U postgres farmanorte
 ```
 
-Criar as tabelas e restrições:
+### 4. Executar a estrutura SQL
 
 ```bash
 psql -h 127.0.0.1 -U postgres -d farmanorte -v ON_ERROR_STOP=1 -f database/schema.sql
 ```
 
-Configurar as permissões:
+### 5. Configurar permissões
 
 ```bash
 psql -h 127.0.0.1 -U postgres -d farmanorte -v ON_ERROR_STOP=1 -f database/permissions.sql
 ```
 
-Esses comandos criam o usuário da aplicação, o banco de dados, as tabelas e as permissões necessárias.
-
-### Atualização de bancos existentes
-
-Para bancos criados antes da atualização de 01/12/2026, recomenda-se realizar um backup antes de executar a migração.
-
-```bash
-pg_dump -h 127.0.0.1 -U postgres -d farmanorte -F c -f farmanorte_backup.backup
-```
-
-Armazene o backup em um local seguro, fora do repositório Git.
-
-Após verificar o backup, execute:
-
-```bash
-psql -h 127.0.0.1 -U postgres -d farmanorte -v ON_ERROR_STOP=1 -f database/upgrade_movimentacoes.sql
-```
-
-A migração adiciona os seguintes campos à tabela movimentacoes:
-
-| Campo | Tipo |
-| --- | --- |
-| motivo | VARCHAR(40) |
-| contraparte | VARCHAR(150) |
-
-Os registros anteriores são preservados.
-
-Os novos campos permitem valores nulos para manter a compatibilidade com as movimentações históricas, transferências e dispensações.
-
-A obrigatoriedade dos campos nas novas movimentações manuais é validada pelo backend.
-
-Caso esteja utilizando o ambiente automatizado, considere o nome do banco `farmanorte_demo` nos procedimentos administrativos aplicáveis.
-
-### 3. Configurar o backend
+### 6. Configurar o backend
 
 ```bash
 cd backend
 npm ci
 ```
 
-Copie o arquivo `.env.example` para `.env`.
-
-No PowerShell:
+No PowerShell, copie o arquivo de exemplo:
 
 ```powershell
 Copy-Item .env.example .env
@@ -596,21 +646,17 @@ Preencha `PGPASSWORD` com a senha do usuário da aplicação no PostgreSQL.
 
 Preencha `DEMO_ADMIN_PASSWORD` com uma senha própria de, no mínimo, 10 caracteres.
 
-Nunca envie o arquivo `.env` ao repositório GitHub.
-
-### 4. Criar os dados de demonstração
+### 7. Criar os registros de demonstração
 
 ```bash
 npm run seed:demo
 ```
 
-Esta etapa destina-se à configuração inicial do ambiente de demonstração.
-
-O procedimento cria o administrador e os registros fictícios necessários para avaliar o funcionamento do sistema.
+O procedimento cria o administrador e os registros fictícios necessários para demonstração.
 
 Contas existentes não têm suas senhas redefinidas automaticamente.
 
-### 5. Iniciar o backend
+### 8. Iniciar o backend
 
 ```bash
 npm run dev
@@ -622,15 +668,7 @@ Alternativamente:
 npm start
 ```
 
-API REST:
-
-http://127.0.0.1:3000/api
-
-Verificação da API e do banco:
-
-http://127.0.0.1:3000/api/health
-
-### 6. Iniciar o frontend
+### 9. Iniciar o frontend
 
 Em outro terminal, a partir da raiz do projeto:
 
@@ -642,147 +680,498 @@ npm run dev
 
 Acesse:
 
-http://127.0.0.1:5173/
+http://localhost:5173
 
-Utilize o e-mail e a senha do administrador configurados no arquivo `.env` para o primeiro acesso.
+</details>
+
+---
+
+## Atualização de bancos existentes
+
+<details>
+<summary><strong>Expandir instruções de migração e backup</strong></summary>
+
+<br>
+
+Para bancos criados antes da atualização de 01/12/2026, recomenda-se realizar um backup antes de executar a migração das movimentações.
+
+### Realizar backup
+
+```bash
+pg_dump -h 127.0.0.1 -U postgres -d farmanorte -F c -f farmanorte_backup.backup
+```
+
+Armazene o arquivo em um local seguro, fora do repositório Git.
+
+### Executar migração
+
+```bash
+psql -h 127.0.0.1 -U postgres -d farmanorte -v ON_ERROR_STOP=1 -f database/upgrade_movimentacoes.sql
+```
+
+A migração adiciona os seguintes campos à tabela `movimentacoes`:
+
+| Campo | Tipo |
+|:---|:---|
+| `motivo` | VARCHAR(40) |
+| `contraparte` | VARCHAR(150) |
+
+Os campos permitem valores nulos para manter a compatibilidade com registros anteriores, transferências e dispensações.
+
+A obrigatoriedade das informações nas novas movimentações manuais é verificada pelo backend.
+
+Caso esteja utilizando o ambiente automatizado, considere o banco `farmanorte_demo` nos procedimentos administrativos.
+
+</details>
+
+---
+
+## Estrutura do projeto
+
+```text
+FarmaNorte/
+│
+├── backend/
+│   ├── config/
+│   │   └── db.js
+│   ├── controllers/
+│   ├── middlewares/
+│   ├── routes/
+│   │   └── api.js
+│   ├── scripts/
+│   │   ├── seed.js
+│   │   └── integration.js
+│   ├── services/
+│   ├── tests/
+│   │   ├── core.test.js
+│   │   └── medication.test.js
+│   ├── .env.example
+│   ├── package.json
+│   ├── package-lock.json
+│   └── server.js
+│
+├── database/
+│   ├── schema.sql
+│   ├── permissions.sql
+│   └── upgrade_movimentacoes.sql
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── styles/
+│   │   ├── api.js
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── index.html
+│   ├── login.html
+│   ├── package.json
+│   ├── package-lock.json
+│   └── vite.config.js
+│
+├── Docs/
+│   ├── API.md
+│   ├── CASOS_DE_USO.md
+│   ├── MODELAGEM.md
+│   └── TESTES.md
+│
+├── scripts/
+│   └── iniciar-local.cjs
+│
+├── iniciar.bat
+├── .gitignore
+└── README.md
+```
+
+### Responsabilidades dos diretórios
+
+| Diretório | Responsabilidade |
+|:---|:---|
+| `backend/config` | Configuração do banco e gerenciamento das conexões. |
+| `backend/controllers` | Processamento das requisições. |
+| `backend/middlewares` | Autenticação, autorização e tratamento de erros. |
+| `backend/routes` | Definição das rotas da API. |
+| `backend/services` | Validações e operações reutilizáveis. |
+| `backend/tests` | Testes unitários. |
+| `database` | Estrutura, permissões e migrações SQL. |
+| `frontend/src/components` | Componentes da interface. |
+| `frontend/src/pages` | Páginas e módulos do sistema. |
+| `frontend/src/styles` | Folhas de estilo. |
+| `Docs` | Documentação técnica. |
+| `scripts` | Automação do ambiente local. |
+
+---
 
 ## API REST
 
-O backend disponibiliza rotas HTTP responsáveis pela comunicação com o frontend.
+**URL base:**
 
-### Principais rotas
+```text
+http://127.0.0.1:3000/api
+```
 
-| Método | Rota | Descrição |
-| --- | --- | --- |
-| GET | /api/health | Verifica a disponibilidade do sistema |
-| POST | /api/auth/login | Autentica o usuário |
-| GET | /api/auth/me | Consulta o usuário autenticado |
-| POST | /api/auth/logout | Encerra a sessão |
-| GET | /api/dashboard | Consulta os indicadores gerenciais |
-| GET | /api/medicamentos | Lista medicamentos |
-| POST | /api/medicamentos | Cadastra medicamentos |
-| PUT | /api/medicamentos/:id | Atualiza medicamentos |
-| DELETE | /api/medicamentos/:id | Exclui medicamentos quando permitido |
-| GET | /api/unidades | Lista unidades de saúde |
-| POST | /api/unidades | Cadastra unidades de saúde |
-| GET | /api/estoques | Consulta os estoques |
-| POST | /api/movimentacoes | Registra movimentações |
-| GET | /api/movimentacoes | Consulta o histórico |
-| POST | /api/transferencias | Registra transferências |
-| GET | /api/transferencias | Lista transferências |
-| POST | /api/dispensacoes | Registra dispensações |
-| GET | /api/dispensacoes | Lista dispensações |
-| GET | /api/dispensacoes/:id/receita | Realiza o download da receita |
-| GET | /api/usuarios | Lista usuários |
-| POST | /api/usuarios | Cadastra usuários |
+### Autenticação
 
-As operações protegidas exigem autenticação e, quando aplicável, autorização conforme o perfil do usuário.
+| Método | Endpoint | Finalidade |
+|:---:|:---|:---|
+| `GET` | `/health` | Verificar disponibilidade |
+| `POST` | `/auth/login` | Autenticar usuário |
+| `GET` | `/auth/me` | Consultar sessão |
+| `POST` | `/auth/logout` | Encerrar sessão |
 
-A documentação completa está disponível em:
+### Medicamentos
 
-[Documentação da API REST](Docs/API.md)
+| Método | Endpoint | Finalidade |
+|:---:|:---|:---|
+| `GET` | `/medicamentos` | Listar medicamentos |
+| `GET` | `/medicamentos/:id` | Consultar medicamento |
+| `POST` | `/medicamentos` | Cadastrar medicamento |
+| `PUT` | `/medicamentos/:id` | Atualizar medicamento |
+| `DELETE` | `/medicamentos/:id` | Excluir medicamento |
+
+### Unidades de saúde
+
+| Método | Endpoint | Finalidade |
+|:---:|:---|:---|
+| `GET` | `/unidades` | Listar unidades |
+| `GET` | `/unidades/:id` | Consultar unidade |
+| `POST` | `/unidades` | Cadastrar unidade |
+| `PUT` | `/unidades/:id` | Atualizar unidade |
+| `DELETE` | `/unidades/:id` | Excluir unidade |
+
+### Estoques e operações
+
+| Método | Endpoint | Finalidade |
+|:---:|:---|:---|
+| `GET` | `/dashboard` | Consultar indicadores |
+| `GET` | `/estoques` | Consultar estoques |
+| `PUT` | `/estoques/:unidade/:medicamento` | Definir estoque mínimo |
+| `GET` | `/movimentacoes` | Consultar histórico |
+| `POST` | `/movimentacoes` | Registrar movimentação |
+| `GET` | `/transferencias` | Consultar transferências |
+| `POST` | `/transferencias` | Registrar transferência |
+| `GET` | `/dispensacoes` | Consultar dispensações |
+| `POST` | `/dispensacoes` | Registrar dispensação |
+| `GET` | `/dispensacoes/:id/receita` | Baixar receita |
+
+### Administração de usuários
+
+Todas as rotas deste módulo são restritas ao administrador.
+
+| Método | Endpoint | Finalidade |
+|:---:|:---|:---|
+| `GET` | `/usuarios` | Listar usuários |
+| `GET` | `/usuarios/:id` | Consultar usuário |
+| `POST` | `/usuarios` | Cadastrar usuário |
+| `PUT` | `/usuarios/:id` | Atualizar usuário |
+| `DELETE` | `/usuarios/:id` | Excluir usuário |
+
+As rotas protegidas exigem autenticação por token e autorização conforme o perfil.
+
+Consulte a [documentação da API REST](Docs/API.md) para informações complementares.
+
+---
+
+## Segurança e integridade
+
+O FarmaNorte implementa mecanismos de autenticação, autorização e validação destinados à proteção das informações e à consistência das operações.
+
+| Mecanismo | Implementação |
+|:---|:---|
+| Armazenamento de senhas | Hash scrypt com salt |
+| Autenticação | Token opaco de sessão |
+| Autorização | Controle de acesso baseado em perfis |
+| Sessões | Validade de oito horas |
+| Tentativas de login | Limitação por endereço IP |
+| Consultas SQL | Parâmetros nas consultas |
+| Operações de estoque | Transações com COMMIT e ROLLBACK |
+| Integridade relacional | Chaves primárias, estrangeiras e restrições CHECK |
+| Receitas | Validação de tipo, tamanho e assinatura do arquivo |
+| Credenciais | Variáveis de ambiente |
+| Banco de dados | Usuário da aplicação sem privilégios de superusuário |
+
+### Proteção de arquivos locais
+
+Os seguintes arquivos não devem ser publicados no repositório:
+
+- Arquivos `.env`.
+- Credenciais de acesso.
+- Diretórios `node_modules`.
+- Receitas médicas.
+- Backups do banco de dados.
+- Arquivos temporários.
+- Logs locais.
+- Arquivos gerados durante a compilação.
+
+O arquivo `.gitignore` reduz o risco de versionamento acidental desses elementos.
+
+> [!CAUTION]
+> O FarmaNorte é uma aplicação acadêmica executada em ambiente local. Sua utilização em ambiente clínico real exige avaliações adicionais de segurança, privacidade, conformidade e proteção de dados pessoais.
+
+---
+
+## Engenharia de Software
+
+O desenvolvimento do FarmaNorte contempla atividades de levantamento de requisitos, modelagem, implementação, testes e versionamento.
+
+### Documentação do sistema
+
+A documentação acadêmica reúne:
+
+- Descrição geral do sistema.
+- Descrição dos usuários.
+- 19 requisitos funcionais.
+- 20 requisitos não funcionais, incluindo requisitos propostos.
+- 25 regras de negócio.
+- 16 casos de uso especificados.
+- Diagramas UML de casos de uso.
+- Diagramas UML de sequência.
+- Diagramas UML de atividades.
+- Diagrama de classes conceitual.
+- Modelagem das responsabilidades dos usuários.
+- Arquitetura de software.
+- Estudo de padrões de projeto.
+- Prototipação das interfaces.
+- Matriz de rastreabilidade.
+- Histórico de versionamento.
+
+Os modelos foram elaborados a partir da implementação existente, considerando a correspondência entre código-fonte, banco de dados, requisitos e comportamento da aplicação.
+
+---
+
+## Versionamento
+
+O desenvolvimento utiliza Git e GitHub para registrar alterações, organizar versões e acompanhar a evolução das funcionalidades.
+
+### Estratégia de branches
+
+| Branch | Responsabilidade |
+|:---|:---|
+| [`main`](https://github.com/pJhevison/FarmaNorte/tree/main) | Versão principal integrada |
+| [`develop`](https://github.com/pJhevison/FarmaNorte/tree/develop) | Desenvolvimento e validação das alterações |
+
+O fluxo adotado utiliza a branch `develop` para implementação de funcionalidades e integração posterior à `main`.
+
+```mermaid
+gitGraph
+    commit id: "Versão inicial"
+    branch develop
+    checkout develop
+    commit id: "Banco de dados"
+    commit id: "API REST"
+    commit id: "Frontend"
+    commit id: "Testes"
+    checkout main
+    merge develop id: "Versão funcional"
+    checkout develop
+    commit id: "Rastreabilidade"
+    commit id: "Validação"
+    checkout main
+    merge develop id: "Atualização"
+    checkout develop
+    commit id: "Interface"
+    commit id: "Automação"
+    commit id: "Padronização"
+    checkout main
+    merge develop id: "Integração"
+```
+
+*Representação simplificada do fluxo de desenvolvimento adotado. O histórico completo está disponível no GitHub.*
+
+### Convenção de commits
+
+O projeto utiliza mensagens de commit inspiradas no padrão Conventional Commits.
+
+| Prefixo | Finalidade |
+|:---|:---|
+| `feat` | Implementação de funcionalidades |
+| `fix` | Correção de erros |
+| `docs` | Atualização da documentação |
+| `style` | Alterações de apresentação ou formatação |
+| `refactor` | Reestruturação do código |
+| `test` | Criação ou atualização de testes |
+| `chore` | Atividades de manutenção |
+| `merge` | Integração de alterações |
+
+Exemplo:
+
+```text
+feat(backend): implementa classificacao e validacao das movimentacoes
+```
+
+Os commits de funcionalidades são registrados com o prefixo `feat`. Isso não implica a existência de branches independentes `feature/*`.
+
+### Features desenvolvidas
+
+| Feature | Implementação |
+|:---|:---|
+| FT01 | Estrutura relacional e conexão com PostgreSQL |
+| FT02 | API REST, autenticação, CRUD e operações farmacêuticas |
+| FT03 | Dashboard e integração dos módulos do frontend |
+| FT04 | Classificação e rastreabilidade das movimentações |
+| FT05 | Modernização da interface de autenticação |
+| FT06 | Instalação e inicialização automatizada no Windows |
+| FT07 | Padronização de concentrações e apresentações farmacêuticas |
+
+### Histórico de desenvolvimento
+
+#### 30/11/2026 — Versão funcional
+
+- Estruturação do banco de dados.
+- Implementação da API REST.
+- Desenvolvimento dos módulos da interface.
+- Integração entre frontend e backend.
+- Implementação das operações farmacêuticas.
+- Testes e documentação técnica.
+
+#### 01/12/2026 — Rastreabilidade
+
+| Commit | Alteração |
+|:---|:---|
+| [`6c670d6`](https://github.com/pJhevison/FarmaNorte/commit/6c670d6) | Campos de rastreabilidade no banco de dados |
+| [`c27a250`](https://github.com/pJhevison/FarmaNorte/commit/c27a250) | Classificação e validação no backend |
+| [`a10106f`](https://github.com/pJhevison/FarmaNorte/commit/a10106f) | Formulários e rastreabilidade no frontend |
+| [`77c2e0e`](https://github.com/pJhevison/FarmaNorte/commit/77c2e0e) | Testes das movimentações e integridade |
+| [`e2c30a0`](https://github.com/pJhevison/FarmaNorte/commit/e2c30a0) | Atualização da documentação |
+| [`a3f7a34`](https://github.com/pJhevison/FarmaNorte/commit/a3f7a34) | Integração das melhorias |
+
+#### 02/12/2026 — Interface, automação e padronização
+
+| Commit | Alteração |
+|:---|:---|
+| [`64e2d73`](https://github.com/pJhevison/FarmaNorte/commit/64e2d73) | Atualização da tela de login |
+| [`1ec6561`](https://github.com/pJhevison/FarmaNorte/commit/1ec6561) | Inicializador automático para Windows |
+| [`984bd57`](https://github.com/pJhevison/FarmaNorte/commit/984bd57) | Padronização farmacêutica no backend |
+| [`f68e425`](https://github.com/pJhevison/FarmaNorte/commit/f68e425) | Padronização dos campos no frontend |
+| [`c6f8b61`](https://github.com/pJhevison/FarmaNorte/commit/c6f8b61) | Testes de concentrações e apresentações |
+| [`517f33e`](https://github.com/pJhevison/FarmaNorte/commit/517f33e) | Integração das alterações à main |
+
+As alterações de 02/12/2026 representam a continuidade do desenvolvimento após o prazo acadêmico originalmente informado.
+
+### Consultar o histórico
+
+```bash
+git log --all --graph --oneline --decorate
+```
+
+### Consultar branches
+
+```bash
+git branch -a
+```
+
+### Consultar commits de funcionalidades
+
+```bash
+git log --all --oneline --grep="^feat"
+```
+
+### Acompanhar pelo GitHub
+
+<div align="center">
+
+[![Branches](https://img.shields.io/badge/Consultar-Branches-2563EB?style=for-the-badge&logo=git&logoColor=white)](https://github.com/pJhevison/FarmaNorte/branches)
+
+[![Commits](https://img.shields.io/badge/Consultar-Commits-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/pJhevison/FarmaNorte/commits/main/)
+
+[![Pull Requests](https://img.shields.io/badge/Consultar-Pull%20Requests-059669?style=for-the-badge&logo=github&logoColor=white)](https://github.com/pJhevison/FarmaNorte/pulls?q=is%3Apr)
+
+</div>
+
+---
 
 ## Testes automatizados
 
-Na pasta backend, execute:
+Os testes verificam as validações dos serviços e o comportamento das operações integradas.
+
+### Testes unitários
+
+Na pasta `backend`:
 
 ```bash
 npm test
 ```
 
-Para os testes de integração, mantenha o backend em execução e utilize outro terminal:
+### Testes de integração
+
+Com a API em execução e utilizando um banco de demonstração:
 
 ```bash
 npm run test:integration
 ```
 
-O teste de integração deve ser executado em um banco de demonstração, pois cria registros fictícios e preserva o histórico das operações.
+O script de integração cria registros fictícios e executa operações que alteram os dados do ambiente utilizado.
 
-### Resultados obtidos em 30/11/2026
+### Histórico dos resultados
 
-- Testes unitários: 4 aprovados e 0 falhas.
-- Autenticação: aprovada.
-- CRUD de medicamentos: aprovado.
-- Controle de acesso: aprovado nos cenários testados.
-- Controle de estoque: aprovado.
-- Transferências: aprovadas.
-- Dispensação: aprovada.
-- Anexos: aprovados.
-- Logout: aprovado.
-- Build do frontend: aprovado.
+| Data | Testes unitários | Resultado |
+|:---|:---:|:---:|
+| 30/11/2026 | 4 | 4 aprovados |
+| 01/12/2026 | 5 | 5 aprovados |
+| 02/12/2026 | 9 | 9 aprovados |
 
-### Resultados obtidos em 01/12/2026
+### Última verificação dos testes unitários
 
-Após a implementação da classificação e rastreabilidade das movimentações, foram realizados novos testes automatizados.
+<div align="center">
 
-| Indicador | Resultado |
-| --- | --- |
-| Testes unitários | 5 aprovados |
-| Falhas nos testes unitários | 0 |
-| Verificações reportadas pelo script de integração | 13 aprovadas |
-| Tempo dos testes unitários | 302,606 ms |
-| Resultado da integração | Aprovado |
+![Testes](https://img.shields.io/badge/Testes%20unitários-9%2F9%20aprovados-059669?style=for-the-badge)
 
-Funcionalidades verificadas:
+![Falhas](https://img.shields.io/badge/Falhas-0-059669?style=for-the-badge)
+
+</div>
+
+Os testes unitários contemplam:
+
+| Teste | Comportamento |
+|:---:|:---|
+| 01 | Validação de quantidades inteiras e positivas |
+| 02 | Normalização de e-mail e validação de perfil |
+| 03 | Geração e verificação do hash de senhas |
+| 04 | Validação da assinatura dos anexos |
+| 05 | Classificação e justificativa das movimentações |
+| 06 | Normalização de concentrações simples |
+| 07 | Validação de concentrações combinadas |
+| 08 | Rejeição de concentrações inválidas |
+| 09 | Validação de apresentações farmacêuticas |
+
+### Integração
+
+O teste de integração registrado em 01/12/2026 apresentou 13 etapas aprovadas, contemplando:
 
 - Autenticação e acesso protegido.
 - CRUD de medicamentos e cadastro de unidades.
-- Controle de permissões por perfil.
+- Controle de permissões.
 - Recusa de movimentações inválidas.
-- Entrada classificada com registro da origem.
-- Saída classificada com registro da contraparte.
-- Bloqueio de saída com saldo insuficiente.
-- Ajuste de inventário sem contraparte.
+- Entrada classificada.
+- Saída classificada.
+- Bloqueio de saldo insuficiente.
+- Ajuste de inventário.
 - Transferência entre unidades.
-- Dispensação e download da receita.
-- Conferência dos saldos finais no PostgreSQL.
-- Histórico e rastreabilidade das movimentações.
+- Dispensação e download de receitas.
+- Conferência dos saldos.
+- Histórico e rastreabilidade.
 - Dashboard e encerramento da sessão.
 
-### Resultados obtidos em 02/12/2026
+Esses resultados correspondem aos registros das execuções anteriores e não representam uma certificação de todas as funcionalidades ou versões futuras.
 
-Foram realizados testes manuais relacionados à modernização da interface e à automação da instalação do FarmaNorte em ambiente Windows 11.
+### Testes manuais
 
-#### Interface
+A atualização de 02/12/2026 também registrou verificações manuais relacionadas à interface de autenticação e à instalação automatizada em ambiente Windows.
 
-| Cenário testado | Resultado |
-| --- | --- |
-| Carregamento da nova tela de login | Aprovado |
-| Exibição da nova identidade visual | Aprovado |
-| Funcionamento geral do login | Aprovado |
+A avaliação formal de acessibilidade, os testes de carga e a ampliação dos testes de regressão permanecem previstos para etapas futuras.
 
-#### Instalação automatizada
-
-| Cenário testado | Resultado |
-| --- | --- |
-| Verificação da compatibilidade do Node.js | Aprovado |
-| Instalação automática das dependências do backend | Aprovado |
-| Instalação automática das dependências do frontend | Aprovado |
-| Execução com banco de dados existente | Aprovado |
-| Preservação do arquivo .env existente | Aprovado |
-| Conexão com o PostgreSQL | Aprovado |
-| Preservação dos registros anteriores | Aprovado |
-| Instalação limpa em uma cópia separada | Aprovado |
-| Criação automática do ambiente de demonstração | Aprovado |
-| Geração automática das credenciais | Aprovado |
-| Inicialização do backend e frontend | Aprovado |
-| Reinicialização do ambiente | Aprovado |
-
-A instalação limpa foi realizada em uma cópia temporária do projeto, sem reutilizar o arquivo `.env` ou as dependências anteriormente instaladas no projeto original.
-
-O teste simulou uma nova instalação do FarmaNorte em um computador com Node.js e PostgreSQL previamente instalados.
-
-Os testes foram realizados e confirmados pelo desenvolvedor em ambiente local.
-
-A validação formal de acessibilidade e a execução de novos testes automatizados de regressão permanecem previstas para as próximas etapas.
+---
 
 ## Build do frontend
 
-Na pasta frontend:
+Na pasta `frontend`:
 
 ```bash
 npm run build
 ```
+
+Os arquivos compilados serão disponibilizados na pasta `dist`.
 
 Para visualizar a versão compilada:
 
@@ -790,215 +1179,170 @@ Para visualizar a versão compilada:
 npm run preview
 ```
 
-A versão compilada fica disponível na pasta `dist`.
-
 O backend deve permanecer em execução para que as funcionalidades dependentes da API estejam disponíveis.
 
-## Segurança e integridade
-
-O FarmaNorte utiliza mecanismos destinados à proteção das credenciais e à integridade das operações.
-
-- Armazenamento de senhas utilizando hash com salt.
-- Autenticação por token.
-- Controle de acesso baseado em perfis.
-- Validação de dados no backend.
-- Consultas SQL parametrizadas.
-- Transações para operações de estoque.
-- Restrições de integridade no PostgreSQL.
-- Validação de anexos.
-- Proteção de credenciais e anexos contra versionamento acidental pelo Git.
-- Bloqueio de movimentações incompatíveis com o tipo selecionado.
-- Obrigatoriedade de justificativa nas movimentações manuais.
-- Preservação do histórico das operações.
-- Geração aleatória de credenciais durante a instalação automatizada.
-- Utilização de um usuário de banco sem privilégios administrativos pela aplicação.
-- Preservação das configurações locais existentes.
-- Separação entre o banco de demonstração automatizado e o banco da instalação manual.
-
-### Arquivos que não devem ser versionados
-
-- Arquivos `.env` com credenciais.
-- Diretórios `node_modules`.
-- Arquivos de receitas médicas.
-- Backups do banco de dados.
-- Arquivos temporários.
-- Logs locais.
-- Arquivos gerados durante a compilação.
-
-O projeto possui um arquivo `.gitignore` para reduzir o risco de versionamento acidental de arquivos locais sensíveis ou desnecessários.
-
-Backups e demais arquivos sensíveis devem ser mantidos fora do repositório.
-
-## Estratégia de versionamento
-
-O projeto utiliza um fluxo de desenvolvimento simplificado, com separação entre a versão principal e a versão de desenvolvimento.
-
-| Branch | Finalidade |
-| --- | --- |
-| main | Versão principal e validada |
-| develop | Desenvolvimento, implementação e testes |
-
-As novas funcionalidades são implementadas na branch develop.
-
-Após a validação, as alterações são integradas à branch main.
-
-### Convenção de commits
-
-O projeto utiliza mensagens de commit organizadas semanticamente.
-
-| Prefixo | Finalidade |
-| --- | --- |
-| feat | Implementação de novas funcionalidades |
-| fix | Correção de erros |
-| docs | Atualização da documentação |
-| style | Alterações de apresentação ou formatação |
-| refactor | Reestruturação do código |
-| test | Criação ou atualização de testes |
-| chore | Atividades de manutenção |
-
-### Atualização de 01/12/2026
-
-| Commit | Implementação |
-| --- | --- |
-| 6c670d6 | Campos de rastreabilidade no banco de dados |
-| c27a250 | Classificação e validação no backend |
-| a10106f | Formulários e rastreabilidade no frontend |
-| 77c2e0e | Testes de integração e integridade do estoque |
-| e2c30a0 | Atualização da documentação técnica |
-| a3f7a34 | Integração das melhorias de rastreabilidade |
-
-### Atualização de 02/12/2026
-
-| Implementação | Descrição |
-| --- | --- |
-| Redesign do login | Modernização da identidade visual farmacêutica |
-| Animações leves | Implementação utilizando SVG e CSS |
-| Acessibilidade | Controle de movimento e melhorias nos formulários de autenticação |
-| Indicador de conexão | Padronização das mensagens de disponibilidade |
-| Inicializador automático | Automação da instalação e execução no Windows |
-| Configuração do PostgreSQL | Criação automática do ambiente de demonstração |
-| Gerenciamento de dependências | Instalação e reaproveitamento das dependências |
-| Testes manuais | Validação da instalação limpa e reinicialização |
-| Documentação | Guia de execução rápida e atualização do README |
-
-Commit referente ao redesign do login:
-
-```text
-64e2d73 feat(frontend): moderniza login com animacoes leves e melhorias de acessibilidade
-```
-
-## Documentação técnica
-
-- [Documentação da API REST](Docs/API.md)
-- [Requisitos e modelagem de dados](Docs/MODELAGEM.md)
-- [Casos de uso](Docs/CASOS_DE_USO.md)
-- [Testes e validação](Docs/TESTES.md)
-
-## Referências técnicas
-
-- [Documentação oficial do React](https://react.dev/)
-- [Documentação oficial do Vite](https://vite.dev/)
-- [Documentação oficial do Node.js](https://nodejs.org/docs/)
-- [Documentação oficial do Express](https://expressjs.com/)
-- [Documentação oficial do PostgreSQL](https://www.postgresql.org/docs/)
-- [Documentação do Node PostgreSQL](https://node-postgres.com/)
-- [Documentação do Git](https://git-scm.com/doc)
-- [10 Heurísticas de Usabilidade — Nielsen Norman Group](https://www.nngroup.com/articles/ten-usability-heuristics/)
-- [Diretrizes de Acessibilidade para Conteúdo Web — W3C](https://www.w3.org/WAI/standards-guidelines/wcag/)
-
-## Status do projeto
-
-Versão acadêmica funcional, em desenvolvimento e aprimoramento contínuo.
-
-A atualização de 01/12/2026 ampliou a rastreabilidade das movimentações de estoque, preservando a estrutura relacional original e as funcionalidades de transferência e dispensação.
-
-A atualização de 02/12/2026 introduziu melhorias na identidade visual, na usabilidade da autenticação e na portabilidade do sistema por meio da instalação automatizada.
+---
 
 ## Progresso do desenvolvimento
 
-- [x] Estruturação do banco de dados PostgreSQL.
-- [x] Desenvolvimento da API REST.
-- [x] Desenvolvimento do frontend.
-- [x] Autenticação e controle de acesso.
+### Funcionalidades implementadas
+
+- [x] Estrutura relacional PostgreSQL.
+- [x] API REST.
+- [x] Frontend React.
+- [x] Autenticação e autorização.
+- [x] Gerenciamento de usuários.
 - [x] Cadastro de medicamentos.
 - [x] Cadastro de unidades de saúde.
 - [x] Controle de estoque.
+- [x] Definição de estoque mínimo.
+- [x] Dashboard gerencial.
+- [x] Entradas e saídas de medicamentos.
+- [x] Classificação das movimentações.
+- [x] Rastreabilidade das operações.
 - [x] Transferências entre unidades.
-- [x] Registro de dispensações.
-- [x] Histórico de movimentações.
-- [x] Classificação de entradas e saídas.
-- [x] Rastreabilidade das movimentações.
-- [x] Testes unitários e de integração da versão anterior.
+- [x] Dispensações com receitas anexadas.
 - [x] Modernização da tela de login.
-- [x] Animações leves com SVG e CSS.
-- [x] Atualização do indicador de disponibilidade.
-- [x] Ajuda contextual na autenticação.
-- [x] Inicializador automático para Windows.
-- [x] Teste de instalação limpa.
-- [x] Teste de reinicialização.
-- [x] Documentação da execução automatizada.
-- [ ] Padronização dos campos de concentração dos medicamentos.
-- [ ] Padronização das apresentações farmacêuticas.
-- [ ] Ampliação das validações dos formulários.
-- [ ] Aprimoramento geral das heurísticas de Nielsen.
+- [x] Interface responsiva.
+- [x] Controle de animações.
+- [x] Instalação automatizada no Windows.
+- [x] Padronização das concentrações farmacêuticas.
+- [x] Padronização das apresentações farmacêuticas.
+- [x] Testes unitários.
+- [x] Documentação técnica.
+- [x] Integração das melhorias à branch main.
+
+### Melhorias futuras
+
+- [ ] Controle de medicamentos por lote.
+- [ ] Controle individualizado de datas de validade.
+- [ ] Relatórios gerenciais avançados.
+- [ ] Registro de confirmação de recebimento das transferências.
+- [ ] Controle de estoque em quarentena.
+- [ ] Fluxos de aprovação por setor responsável.
+- [ ] Anexos fotográficos para ocorrências.
+- [ ] Ampliação das funcionalidades de pesquisa.
 - [ ] Avaliação formal de acessibilidade.
-- [ ] Novos testes automatizados de regressão.
-- [ ] Integração das novas melhorias à branch main.
+- [ ] Testes automatizados de interface.
+- [ ] Testes de carga e concorrência.
+- [ ] Persistência das sessões.
+- [ ] Comunicação por HTTPS.
+- [ ] Conteinerização com Docker.
+- [ ] Implantação em ambiente remoto de demonstração.
 
-## Limitações e melhorias futuras
+Os itens pendentes representam propostas de evolução e não integram a versão funcional atual.
 
-- Controle de medicamentos por lote.
-- Controle individualizado de datas de validade.
-- Anexos fotográficos para ocorrências de estoque.
-- Fluxos de aprovação por setor responsável.
-- Controle de estoque em quarentena.
-- Registro da confirmação de recebimento das transferências.
-- Relatórios gerenciais avançados.
-- Ampliação dos filtros e mecanismos de pesquisa.
-- Padronização das unidades de medida farmacêuticas.
-- Padronização das apresentações dos medicamentos.
-- Ampliação da documentação integrada à interface.
-- Aperfeiçoamento da acessibilidade.
-- Disponibilização de ambiente conteinerizado com Docker.
-- Implantação em ambiente remoto para demonstração.
+---
 
-Essas funcionalidades representam possibilidades de evolução e não fazem parte integralmente da implementação atual.
+## Solução de problemas
 
-## Considerações acadêmicas
+<details>
+<summary><strong>Consultar problemas frequentes de instalação</strong></summary>
 
-O FarmaNorte foi desenvolvido com finalidade educacional, aplicando conceitos de:
+<br>
 
-- Engenharia de Software.
-- Programação Web.
-- Banco de Dados.
-- Modelagem de Sistemas.
-- Arquitetura Cliente-Servidor.
-- Desenvolvimento Frontend.
-- Desenvolvimento Backend.
-- APIs REST.
-- Segurança da Informação.
-- Interação Humano-Computador.
-- Usabilidade e acessibilidade.
-- Versionamento de código.
-- Testes de Software.
-- Automação de ambientes.
+| Problema | Orientação |
+|:---|:---|
+| Node.js não encontrado | Instalar uma versão compatível |
+| PostgreSQL indisponível | Verificar se o serviço está em execução |
+| Falha de autenticação no PostgreSQL | Conferir a senha administrativa |
+| Porta 3000 ocupada | Encerrar a instância anterior do backend |
+| Porta 5173 ocupada | Encerrar a instância anterior do frontend |
+| Falha na instalação de dependências | Verificar a conexão com a internet |
+| Banco existente sem arquivo `.env` | Recuperar a configuração anterior |
+| Estrutura do banco desatualizada | Realizar backup e executar a migração correspondente |
+| Sistema indisponível | Verificar a rota `/api/health` |
+| Credenciais iniciais não localizadas | Consultar o terminal da instalação e `backend/.env` |
 
-O sistema utiliza dados fictícios para demonstração e não está destinado ao uso clínico em produção sem avaliações adicionais de segurança, privacidade e conformidade.
+O inicializador não exclui automaticamente bancos existentes nem redefine suas credenciais.
+
+</details>
+
+---
+
+## Documentação técnica
+
+| Documento | Conteúdo |
+|:---|:---|
+| [API.md](Docs/API.md) | Rotas, métodos HTTP e comunicação com o backend |
+| [MODELAGEM.md](Docs/MODELAGEM.md) | Requisitos e estrutura de dados |
+| [CASOS_DE_USO.md](Docs/CASOS_DE_USO.md) | Interações entre usuários e sistema |
+| [TESTES.md](Docs/TESTES.md) | Registros de testes e validações |
+| [schema.sql](database/schema.sql) | Estrutura relacional do PostgreSQL |
+| [permissions.sql](database/permissions.sql) | Permissões do usuário da aplicação |
+| [upgrade_movimentacoes.sql](database/upgrade_movimentacoes.sql) | Migração das movimentações |
+
+Os documentos do repositório registram diferentes etapas do desenvolvimento. Em caso de divergência entre documentação anterior e implementação atual, deve-se consultar o código-fonte da versão utilizada.
+
+---
+
+## Referências técnicas
+
+- [React — Documentação oficial](https://react.dev/)
+- [Vite — Documentação oficial](https://vite.dev/)
+- [Node.js — Documentação oficial](https://nodejs.org/docs/)
+- [Express — Documentação oficial](https://expressjs.com/)
+- [PostgreSQL — Documentação oficial](https://www.postgresql.org/docs/)
+- [Node PostgreSQL](https://node-postgres.com/)
+- [Git — Documentação oficial](https://git-scm.com/doc)
+- [GitHub Docs](https://docs.github.com/)
+- [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0/)
+- [OMG — Unified Modeling Language 2.5.1](https://www.omg.org/spec/UML/2.5.1/)
+- [Nielsen Norman Group — 10 Heurísticas de Usabilidade](https://www.nngroup.com/articles/ten-usability-heuristics/)
+- [W3C — Diretrizes de Acessibilidade](https://www.w3.org/WAI/standards-guidelines/wcag/)
+
+---
+
+## Considerações finais
+
+O desenvolvimento do FarmaNorte representa a aplicação dos conhecimentos adquiridos ao longo da graduação em Sistemas de Informação.
+
+Durante sua construção, foram trabalhados conceitos de engenharia de requisitos, modelagem de sistemas, arquitetura de software, programação web, banco de dados, segurança, usabilidade, testes e versionamento.
+
+Cada etapa contribuiu para compreender que desenvolver software não significa apenas escrever código. Significa entender um problema, definir responsabilidades, estabelecer regras, tomar decisões e construir uma aplicação que corresponda às necessidades identificadas.
+
+O projeto também representa meu interesse em desenvolver tecnologia a partir da realidade da região onde vivo e estudo.
+
+A Amazônia possui desafios próprios, e acredito que parte da formação de um profissional de tecnologia consiste em reconhecer essas particularidades e buscar soluções que façam sentido para as pessoas que vivem nessa região.
+
+O FarmaNorte é uma contribuição acadêmica nessa direção.
 
 ---
 
 ## Autor
 
-**Pedro Jhevison Menezes de Souza**
+<div align="center">
 
-Graduando em Bacharelado em Sistemas de Informação.
+<a href="https://github.com/pJhevison">
+    <img src="https://github.com/pJhevison.png?size=200" width="120" alt="Pedro Jhevison">
+</a>
+
+### Pedro Jhevison
+
+Graduando em Bacharelado em Sistemas de Informação
 
 **Universidade Federal do Amazonas — UFAM**
 
-Instituto de Ciências Exatas e Tecnologia — ICET.
+Instituto de Ciências Exatas e Tecnologia — ICET
 
-Itacoatiara — Amazonas.
+**Engenharia de Software B | Desenvolvimento Web**
 
-GitHub: [pJhevison](https://github.com/pJhevison)
+Itacoatiara — Amazonas, Brasil
 
-2026.
+[![GitHub](https://img.shields.io/badge/GitHub-pJhevison-181717?style=for-the-badge&logo=github)](https://github.com/pJhevison)
+
+</div>
+
+---
+
+<div align="center">
+
+**FarmaNorte — 2026**
+
+Desenvolvido na Amazônia, pensando nas necessidades da Amazônia.
+
+*Conhecimento, tecnologia e responsabilidade social.*
+
+[Voltar ao início](#farmanorte)
+
+</div>
