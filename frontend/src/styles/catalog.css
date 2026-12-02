@@ -1,0 +1,109 @@
+.catalog-form-help {
+    grid-column: 1 / -1;
+    color: #546c66;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.medication-fields {
+    grid-column: 1 / -1;
+    min-width: 0;
+    margin: 0;
+    padding: 18px;
+    border: 1px solid #d4e3dd;
+    border-radius: 12px;
+    background: #f8fbfa;
+}
+
+.medication-fields legend {
+    padding: 0 8px;
+    color: #173b35;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.field-help {
+    margin-bottom: 18px;
+    color: #546c66;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.concentration-row {
+    display: grid;
+    grid-template-columns: minmax(100px, 1fr) minmax(0, 2fr) auto;
+    gap: 12px;
+    align-items: end;
+    margin-bottom: 14px;
+}
+
+.concentration-row input,
+.concentration-row select {
+    background: #ffffff;
+    min-height: 46px;
+}
+
+.concentration-row .small {
+    min-height: 46px;
+}
+
+.medication-fields .secondary {
+    margin-top: 4px;
+    min-height: 44px;
+    white-space: normal;
+    font-size: 12px;
+}
+
+.concentration-preview {
+    margin-top: 16px;
+    padding: 12px;
+    border: 1px solid #c5e2d7;
+    border-radius: 8px;
+    color: #17634f;
+    background: #eaf6ef;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.medication-fields .notice {
+    margin-bottom: 16px;
+    line-height: 1.6;
+}
+
+.catalog-error {
+    grid-column: 1 / -1;
+}
+
+.catalog-search {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.catalog-search .small {
+    min-height: 40px;
+}
+
+@media (max-width: 760px) {
+    .medication-fields {
+        padding: 14px;
+    }
+
+    .concentration-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .concentration-row .small {
+        justify-self: start;
+    }
+
+    .catalog-search {
+        width: 100%;
+    }
+
+    .medication-fields .secondary {
+        width: 100%;
+    }
+}
