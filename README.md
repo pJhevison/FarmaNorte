@@ -10,7 +10,7 @@
 
 **Universidade Federal do Amazonas — UFAM**  
 Instituto de Ciências Exatas e Tecnologia — ICET  
-Bacharelado em Sistemas de Informação
+Discente em Sistemas de informação
 
 **Disciplinas: Engenharia de Software B e Desenvolvimento Web**
 
